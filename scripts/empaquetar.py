@@ -20,8 +20,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 OBLIGATORIOS = ("application.py", "Procfile", "requirements.txt",
-                "entregacalc/__init__.py", "entregacalc/version.py")
+                "entregacalc/__init__.py", "entregacalc/version.py",
+                ".ebextensions/01-entorno.config", ".ebextensions/02-puerto-443.config",
+                ".platform/hooks/postdeploy/10_https.sh")
 PROHIBIDOS = ("tests/", "scripts/", ".venv/", ".env", "dist/")
+EJECUTABLES = (".platform/hooks/", ".platform/confighooks/")
 VERSION = re.compile(r'^APP_VERSION = "(v\d+)"$', re.MULTILINE)
 
 
@@ -60,8 +63,12 @@ def main() -> int:
         nombres = sorted(n for n in paquete.namelist() if not n.endswith("/"))
         problemas = [f"falta {o}" for o in OBLIGATORIOS if o not in nombres]
         problemas += [f"no debe viajar {n}" for n in nombres if n.startswith(PROHIBIDOS)]
-        if "Procfile" in nombres and b"\r" in paquete.read("Procfile"):
-            problemas.append("el Procfile tiene fines de línea CRLF")
+        for nombre in nombres:
+            if nombre == "Procfile" or nombre.endswith(".sh"):
+                if b"\r" in paquete.read(nombre):
+                    problemas.append(f"{nombre} tiene fines de línea CRLF")
+            if nombre.startswith(EJECUTABLES) and not (paquete.getinfo(nombre).external_attr >> 16) & 0o111:
+                problemas.append(f"{nombre} no tiene permiso de ejecución")
     if problemas:
         destino.unlink()
         print("Paquete descartado: " + "; ".join(problemas), file=sys.stderr)

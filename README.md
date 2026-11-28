@@ -82,13 +82,32 @@ Una entrada inválida responde `400` con un mensaje claro:
 
 ## Despliegue en Elastic Beanstalk
 
-- Plataforma Python 3.12 en Amazon Linux 2023, entorno de instancia única.
+- Plataforma Python 3.12 en Amazon Linux 2023, entorno de instancia única (sin balanceador).
 - `Procfile`: Gunicorn en `127.0.0.1:8000`, el puerto al que nginx reenvía en la plataforma
   Python.
-- El paquete sale de `scripts/empaquetar.py`. Solo lleva el código de la aplicación:
-  `.gitattributes` excluye pruebas y scripts.
-- Pendiente (paso 5 del plan de la ficha): HTTPS con Let's Encrypt en la instancia mediante
-  `.platform/hooks`.
+- `.ebextensions/01-entorno.config`: dominio para HTTPS (`DOMINIO_HTTPS`), `/health` como URL
+  de salud, salud mejorada y transmisión de registros a CloudWatch Logs (7 días; se borran al
+  terminar el entorno, así que la evidencia se guarda antes).
+- `.ebextensions/02-puerto-443.config`: abre el 443 en el grupo de seguridad de la instancia.
+- `.platform/hooks/postdeploy/10_https.sh`: HTTPS con Let's Encrypt en la propia instancia.
+  - Reutiliza el certificado en cada redespliegue, así v1 → v2 → v1 no pide certificados nuevos.
+  - Si el DNS todavía no apunta al entorno, la app queda en HTTP y el despliegue no falla.
+  - HTTP redirige a HTTPS, salvo el reto de Let's Encrypt; HTTPS envía HSTS.
+  - `.platform/confighooks/` lo vuelve a aplicar tras un cambio de configuración.
+  - Al pedir el certificado acepta los términos de Let's Encrypt y no registra correo.
+- Antes del primer despliegue, en el proveedor DNS: `calc.juanpagargoo.dev` CNAME
+  `entregacalc.us-east-2.elasticbeanstalk.com`.
+- El paquete sale de `scripts/empaquetar.py`. Solo lleva lo que necesita la instancia:
+  `.gitattributes` excluye pruebas, scripts y este README.
+
+Para probar el hook sin AWS ni Let's Encrypt, con Docker encendido:
+
+```bash
+bash tests/hook_https/probar.sh
+```
+
+Levanta Amazon Linux 2023 con nginx configurado como en Beanstalk y recorre cuatro casos: sin
+dominio, DNS que aún no apunta al entorno, certificado emitido y redespliegue.
 
 ## Controles de seguridad
 
