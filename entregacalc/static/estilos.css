@@ -1,0 +1,101 @@
+:root {
+  --fondo: #f4f5f7;
+  --tarjeta: #ffffff;
+  --texto: #1c2230;
+  --tenue: #5a6374;
+  --borde: #d8dce3;
+  --acento: #1f6feb;
+  --error: #b42318;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #11151b;
+    --tarjeta: #1a2029;
+    --texto: #e6e9ef;
+    --tenue: #9aa3b2;
+    --borde: #2c3440;
+    --acento: #5b9bff;
+    --error: #ff7a6e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+
+.tenue { color: var(--tenue); margin: 0 0 16px; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+form { display: grid; gap: 6px; }
+
+label { font-weight: 600; font-size: 0.9rem; margin-top: 8px; }
+label:first-of-type { margin-top: 0; }
+
+input, select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+button {
+  margin-top: 16px;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+}
+
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+#resultado p { margin: 0 0 6px; }
+#resultado p:last-child { margin-bottom: 0; }
+#resultado .tenue { font-size: 0.9rem; }
+
+.fecha { font-size: 1.5rem; font-weight: 700; }
+.error { color: var(--error); font-weight: 600; }
+
+footer {
+  text-align: center;
+  padding: 16px;
+  color: var(--tenue);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--borde);
+}

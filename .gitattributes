@@ -1,0 +1,12 @@
+# Fin de línea LF en el repositorio y en los paquetes: Beanstalk corre en Linux, y un
+# Procfile o un script de la plataforma con CRLF falla allá.
+* text=auto eol=lf
+
+# Lo que no viaja en el paquete de Elastic Beanstalk: `git archive` lo omite.
+/tests export-ignore
+/scripts export-ignore
+/requirements-dev.txt export-ignore
+/pytest.ini export-ignore
+/README.md export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
