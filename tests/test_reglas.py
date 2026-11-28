@@ -5,15 +5,15 @@ import pytest
 from entregacalc.formato import fecha_larga
 from entregacalc.reglas import calcular, dias_de_entrega
 
-CASO_FIJO = ("regional", 10, date(2026, 12, 4))  # viernes
+CASO_FIJO = ("regional", 10, date(2026, 12, 18))  # viernes
 
 
 def test_caso_fijo_de_la_ficha():
     resultado = calcular(*CASO_FIJO)
     assert resultado["dias"] == 3
     assert resultado["tipo_de_dia"] == "naturales"
-    assert resultado["fecha_estimada"] == date(2026, 12, 7)
-    assert fecha_larga(resultado["fecha_estimada"]) == "lunes 7 dic 2026"
+    assert resultado["fecha_estimada"] == date(2026, 12, 21)
+    assert fecha_larga(resultado["fecha_estimada"]) == "lunes 21 dic 2026"
 
 
 @pytest.mark.parametrize("zona, dias", [("local", 1), ("regional", 3), ("nacional", 5)])

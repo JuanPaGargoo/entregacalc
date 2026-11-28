@@ -4,7 +4,7 @@ import re
 import pytest
 
 VERSION_ESPERADA = "v1"
-CASO_FIJO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-04"}
+CASO_FIJO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-18"}
 
 
 def con(**cambios):
@@ -24,8 +24,8 @@ def test_caso_fijo_de_la_ficha(cliente):
     assert cuerpo["version"] == VERSION_ESPERADA
     assert cuerpo["dias"] == 3
     assert cuerpo["tipo_de_dia"] == "naturales"
-    assert cuerpo["fecha_estimada"] == "2026-12-07"
-    assert cuerpo["fecha_estimada_texto"] == "lunes 7 dic 2026"
+    assert cuerpo["fecha_estimada"] == "2026-12-21"
+    assert cuerpo["fecha_estimada_texto"] == "lunes 21 dic 2026"
 
 
 def test_pedido_de_hoy_se_acepta(cliente):
@@ -72,7 +72,7 @@ def test_entrada_invalida_da_400_con_mensaje(cliente, cuerpo, mensaje):
 
 @pytest.mark.parametrize("literal", ["NaN", "Infinity", "-Infinity", "1e400"])
 def test_peso_no_finito(cliente, literal):
-    cuerpo = '{"zona": "regional", "peso_kg": %s, "fecha_pedido": "2026-12-04"}' % literal
+    cuerpo = '{"zona": "regional", "peso_kg": %s, "fecha_pedido": "2026-12-18"}' % literal
     respuesta = cliente.post("/calcular", data=cuerpo, content_type="application/json")
     assert respuesta.status_code == 400
     assert respuesta.get_json()["error"] == "peso_kg debe ser un número."

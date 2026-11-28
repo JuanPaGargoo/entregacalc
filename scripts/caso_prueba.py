@@ -15,8 +15,8 @@ import sys
 import urllib.error
 import urllib.request
 
-CASO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-04"}  # viernes
-ESPERADO = {"v1": "2026-12-07", "v2": "2026-12-09"}  # tabla «Caso de prueba fijo» de la ficha
+CASO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-18"}  # viernes
+ESPERADO = {"v1": "2026-12-21", "v2": "2026-12-23"}  # tabla «Caso de prueba fijo» de la ficha
 TIEMPO_LIMITE_S = 10
 
 

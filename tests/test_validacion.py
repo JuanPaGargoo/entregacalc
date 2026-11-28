@@ -6,7 +6,7 @@ import pytest
 from entregacalc.validacion import EntradaInvalida, hoy_en, validar
 
 HOY = date(2026, 11, 27)
-VALIDO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-04"}
+VALIDO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-18"}
 
 
 def test_hoy_se_calcula_en_hora_de_ciudad_de_mexico():
@@ -16,7 +16,7 @@ def test_hoy_se_calcula_en_hora_de_ciudad_de_mexico():
 
 
 def test_entrada_valida():
-    assert validar(VALIDO, HOY) == ("regional", 10.0, date(2026, 12, 4))
+    assert validar(VALIDO, HOY) == ("regional", 10.0, date(2026, 12, 18))
 
 
 @pytest.mark.parametrize("fecha", ["2026-11-27", "2027-11-27"])

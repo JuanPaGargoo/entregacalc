@@ -13,13 +13,13 @@ publicación propios, sin base de datos, desplegada en AWS Elastic Beanstalk.
 | Tipo de día | Naturales | Hábiles: no cuenta sábados, domingos ni los festivos ficticios 25 dic y 1 ene |
 | Cambio visible | — | Desglose de los días hábiles contados |
 
-Caso de prueba fijo: zona `regional`, 10 kg, pedido el viernes 4 dic 2026.
+Caso de prueba fijo: zona `regional`, 10 kg, pedido el viernes 18 dic 2026.
 
 | Versión | Resultado esperado |
 | --- | --- |
-| v1 | 3 días naturales → lunes 7 dic 2026 |
-| v2 | 3 días hábiles → miércoles 9 dic 2026 |
-| v1 restaurada | lunes 7 dic 2026 otra vez |
+| v1 | 3 días naturales → lunes 21 dic 2026 |
+| v2 | 3 días hábiles → miércoles 23 dic 2026 |
+| v1 restaurada | lunes 21 dic 2026 otra vez |
 
 ## Versiones y ramas
 
@@ -49,7 +49,7 @@ desarrollo de Flask y en Beanstalk, Gunicorn (ver `Procfile`).
 .venv\Scripts\python -m pytest
 ```
 
-Las pruebas fijan «hoy» en el 27 nov 2026, así que el caso del 4 dic sigue siendo válido sin
+Las pruebas fijan «hoy» en el 27 nov 2026, así que el caso del 18 dic sigue siendo válido sin
 importar la fecha real.
 
 ## API
