@@ -17,12 +17,31 @@ function mostrar(...nodos) {
   resultado.hidden = false;
 }
 
+// Fecha AAAA-MM-DD en texto corto («lun 7 dic»). Se interpreta en UTC para que la zona
+// horaria del navegador no mueva el día.
+const formatoCorto = new Intl.DateTimeFormat('es-MX', {
+  weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC',
+});
+const fechaCorta = (iso) => formatoCorto.format(new Date(`${iso}T00:00:00Z`));
+
+// v2: día por día, del siguiente al pedido hasta la entrega, cuáles cuentan y cuáles no.
+function desglose(r) {
+  const dias = [
+    ...r.dias_habiles_contados.map((fecha, i) => ({ fecha, texto: `día hábil ${i + 1}`, clase: 'cuenta' })),
+    ...r.dias_omitidos.map(({ fecha, motivo }) => ({ fecha, texto: `no cuenta (${motivo})`, clase: 'no-cuenta' })),
+  ].sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const lista = elemento('ul', undefined, 'desglose');
+  for (const dia of dias) lista.append(elemento('li', `${fechaCorta(dia.fecha)} · ${dia.texto}`, dia.clase));
+  return [elemento('p', 'Días hábiles contados', 'subtitulo'), lista];
+}
+
 function mostrarResultado(r) {
   const plazo = `${r.dias} ${r.dias === 1 ? 'día' : 'días'}`;
   mostrar(
     elemento('p', 'Entrega estimada', 'tenue'),
     elemento('p', r.fecha_estimada_texto, 'fecha'),
     elemento('p', `Plazo de ${plazo}; se cuentan días ${r.tipo_de_dia}.`),
+    ...desglose(r),
     elemento('p', `Zona ${r.zona} · ${r.peso_kg} kg · pedido ${r.fecha_pedido} · versión ${r.version}`, 'tenue'),
   );
 }

@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-VERSION_ESPERADA = "v1"
+VERSION_ESPERADA = "v2"
 CASO_FIJO = {"zona": "regional", "peso_kg": 10, "fecha_pedido": "2026-12-18"}
 
 
@@ -23,9 +23,14 @@ def test_caso_fijo_de_la_ficha(cliente):
     cuerpo = respuesta.get_json()
     assert cuerpo["version"] == VERSION_ESPERADA
     assert cuerpo["dias"] == 3
-    assert cuerpo["tipo_de_dia"] == "naturales"
-    assert cuerpo["fecha_estimada"] == "2026-12-21"
-    assert cuerpo["fecha_estimada_texto"] == "lunes 21 dic 2026"
+    assert cuerpo["tipo_de_dia"] == "hábiles"
+    assert cuerpo["fecha_estimada"] == "2026-12-23"
+    assert cuerpo["fecha_estimada_texto"] == "miércoles 23 dic 2026"
+    assert cuerpo["dias_habiles_contados"] == ["2026-12-21", "2026-12-22", "2026-12-23"]
+    assert cuerpo["dias_omitidos"] == [
+        {"fecha": "2026-12-19", "motivo": "sábado"},
+        {"fecha": "2026-12-20", "motivo": "domingo"},
+    ]
 
 
 def test_pedido_de_hoy_se_acepta(cliente):

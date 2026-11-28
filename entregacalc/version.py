@@ -4,4 +4,4 @@ Viaja dentro del paquete de código, no en la configuración del entorno: la ver
 reportan el pie de página, /health y /calcular es siempre la del código desplegado.
 """
 
-APP_VERSION = "v1"
+APP_VERSION = "v2"

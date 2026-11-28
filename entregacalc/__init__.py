@@ -140,6 +140,10 @@ def crear_app(hoy: Callable[[], date] | None = None) -> Flask:
             tipo_de_dia=resultado["tipo_de_dia"],
             fecha_estimada=resultado["fecha_estimada"].isoformat(),
             fecha_estimada_texto=fecha_larga(resultado["fecha_estimada"]),
+            dias_habiles_contados=[dia.isoformat() for dia in resultado["dias_habiles_contados"]],
+            dias_omitidos=[
+                {"fecha": dia.isoformat(), "motivo": motivo} for dia, motivo in resultado["dias_omitidos"]
+            ],
         )
 
     @app.errorhandler(HTTPException)
